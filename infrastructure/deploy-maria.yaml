@@ -1,0 +1,16 @@
+version: '3.8'
+services: 
+  service-jose-maria-db:
+    image: docker.io/mariadb:10.6.14
+    container_name: jose-db-mariadb
+    environment:
+      - MARIADB_ROOT_PASSWORD=root
+      - TZ=America/Bogota
+    volumes:
+      - infra-jose-mariadb-volume:/var/lib/mysql
+    ports:
+      - "3306:3306"
+volumes:
+  infra-jose-mariadb-volume:
+    name: infra-jose-mariadb-volume
+    driver: local
